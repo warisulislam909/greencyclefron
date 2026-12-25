@@ -1,0 +1,1 @@
+export default function P() { return <><h1 className="mb-3 text-2xl font-bold">Privacy policy</h1><p>We use your name, contact details and pickup address to run your collections. This is draft text; review it before launch.</p></>; }

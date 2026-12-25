@@ -1,0 +1,1 @@
+export default function P() { return <><h1 className="mb-3 text-2xl font-bold">Terms and conditions</h1><p>Fees are based on the actual collected weight and the price saved with your request. This is draft text; review it before launch.</p></>; }
