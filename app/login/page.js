@@ -7,6 +7,7 @@ export default function Login() {
   async function submit(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
+    if (signup && !/^\+?[0-9]{11,14}$/.test(d.phone)) return setError('Enter a valid phone number');
     const r = signup ? await authClient.signUp.email(d) : await authClient.signIn.email(d);
     if (r.error) return setError(r.error.message);
     location.href = '/dashboard';
