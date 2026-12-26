@@ -1,9 +1,12 @@
 'use client';
+import { useState } from 'react';
 import useApi from './useApi';
 import ImageField from './ImageField';
 
 export default function Manage({ title, path, fields }) {
   const { data, error, run } = useApi(path);
+  const [search, setSearch] = useState(''), [page, setPage] = useState(1);
+  const found = data?.filter(x => x.name.toLowerCase().includes(search.toLowerCase())) || [];
   const read = form => {
     const body = Object.fromEntries(new FormData(form));
     if (body.examples !== undefined) body.examples = body.examples.split(',').map(x => x.trim()).filter(Boolean);
@@ -32,7 +35,8 @@ export default function Manage({ title, path, fields }) {
       <p className="text-red-700">{error}</p>
       <form onSubmit={add} className="space-y-2">{inputs()}<button>Add</button></form>
       {!data && !error && <p>Loading...</p>}
-      {data?.map(x => (
+      <input placeholder="Search by name" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} />
+      {found.slice((page - 1) * 5, page * 5).map(x => (
         <div key={x._id} className="rounded bg-white p-3 shadow">
           <p className="font-bold">{x.name} {x.price != null && `Tk ${x.price}/kg`} ({x.active ? 'active' : 'inactive'})</p>
           <details className="my-2">
@@ -44,6 +48,7 @@ export default function Manage({ title, path, fields }) {
           <button onClick={() => confirm(`Delete ${x.name}? A used one is only deactivated.`) && run(`${path}/${x._id}`, undefined, 'DELETE')}>Delete</button>
         </div>
       ))}
+      <button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>{' '}<button disabled={page * 5 >= found.length} onClick={() => setPage(page + 1)}>Next</button>
     </div>
   );
 }
