@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import ImageField from '@/components/ImageField';
 import { authClient } from '@/lib/client';
 
 export default function Profile() {
@@ -30,7 +31,7 @@ export default function Profile() {
       <form onSubmit={save} className="space-y-2">
         <label className="block">Full name<input name="name" defaultValue={u.name} required /></label>
         <label className="block">Phone<input name="phone" defaultValue={u.phone || ''} required /></label>
-        <label className="block">Profile image link (optional)<input name="image" type="url" defaultValue={u.image || ''} /></label>
+        <label className="block">Profile image link (optional)<ImageField name="image" defaultValue={u.image || ''} /></label>
         <button>Save changes</button>
         <p role="status">{msg}</p>
       </form>

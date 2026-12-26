@@ -12,5 +12,7 @@ export default function P() {
     <Bars title="Monthly revenue" data={[...d.revenue].sort((a, b) => a._id.localeCompare(b._id))} keys={['total']} />
     <Donut title="Waste category distribution (kg)" data={d.category} k="collected" />
     <Bars title="Recycled vs non-recycled (kg)" data={d.category} keys={['recycled', 'other']} />
+    <Bars title="Requests by area" data={d.area} keys={['total']} />
+    <Bars title="Recycling center performance (kg)" data={d.center} keys={['recycled', 'other']} />
     <Donut title="Request status distribution" data={d.status} k="count" /></div>;
 }

@@ -1,5 +1,6 @@
 'use client';
 import useApi from './useApi';
+import ImageField from './ImageField';
 
 export default function Manage({ title, path, fields }) {
   const { data, error, run } = useApi(path);
@@ -10,14 +11,15 @@ export default function Manage({ title, path, fields }) {
   };
   const inputs = item => fields.map(([name, label, type = 'text']) => (
     <label key={name} className="block">{label}
-      <input name={name} type={item && type === 'url' ? 'text' : type} step="any" min="0" required
-        defaultValue={Array.isArray(item?.[name]) ? item[name].join(', ') : item?.[name] ?? ''} />
+      {name === 'image' ? <ImageField name={name} defaultValue={item?.[name]} required /> : <input name={name} type={type} step="any" min="0" required
+        defaultValue={Array.isArray(item?.[name]) ? item[name].join(', ') : item?.[name] ?? ''} />}
     </label>
   ));
   async function add(e) {
     e.preventDefault();
     const form = e.target;
-    if (await run(path, read(form))) form.reset();
+    if (!read(form).image && fields.some(f => f[0] === 'image')) return alert('Upload an image first');
+    if (await run(path, read(form))) { form.reset(); location.reload(); }
   }
   async function update(e, id) {
     e.preventDefault();
