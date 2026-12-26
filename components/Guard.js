@@ -7,7 +7,7 @@ export default function Guard({ role, links, children }) {
   useEffect(() => {
     if (isPending) return;
     if (!data) location.href = '/login';
-    else if (data.user.role !== role) location.href = home[data.user.role];
+    else if (data.user.role !== role) location.href = '/access-denied';
   }, [data, isPending, role]);
   if (data?.user.role !== role) return <p>Loading…</p>;
   return <><div className="mb-4 flex flex-wrap gap-3 underline">{links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}

@@ -1,8 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/client';
 export default function Login() {
   const [signup, setSignup] = useState(false), [error, setError] = useState('');
+  useEffect(() => setSignup(location.search.includes('register')), []);
   async function submit(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
