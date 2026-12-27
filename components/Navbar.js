@@ -11,7 +11,7 @@ export default function Navbar() {
       <a href={home[u.role]}>Dashboard</a><a href="/notifications" aria-label="Notifications">🔔</a>
       <details className="relative"><summary className="cursor-pointer">{u.image ? <img src={u.image} alt="" className="mr-1 inline h-6 w-6 rounded-full" /> : '👤 '}{u.name}</summary>
         <div className="absolute right-0 z-10 mt-2 w-40 rounded bg-white p-2 text-emerald-950 shadow">
-          <a className="block p-1" href={u.role === 'CUSTOMER' ? '/dashboard/profile' : u.role === 'OPERATOR' ? '/operator/profile' : home[u.role]}>Profile</a>
+          <a className="block p-1" href={u.role === 'CUSTOMER' ? '/dashboard/profile' : u.role === 'OPERATOR' ? '/operator/profile' : '/admin/profile'}>Profile</a>
           <button className="mt-1 w-full" onClick={() => authClient.signOut().then(() => location.href = '/')}>Logout</button></div></details></>}
   </nav>;
 }
