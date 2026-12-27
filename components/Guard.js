@@ -10,8 +10,9 @@ export default function Guard({ role, links, children }) {
     else if (data.user.role !== role) location.href = location.pathname === '/dashboard' ? home[data.user.role] : '/access-denied';
   }, [data, isPending, role]);
   if (data?.user.role !== role) return <p>Loading…</p>;
-  return <><div className="mb-4 flex flex-wrap gap-3 underline">{links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
+  return <><div className="dash-menu">{links.map(([h, t]) => <a key={h} href={h} aria-current={location.pathname === h ? "page" : undefined}>{t}</a>)}
     <a className="cursor-pointer" onClick={() => authClient.signOut().then(() => location.href = '/')}>Logout</a></div>{children}</>;
 }
+
 
 
