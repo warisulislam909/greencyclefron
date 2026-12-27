@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/client';
 export default function Login() {
   const [signup, setSignup] = useState(false), [error, setError] = useState('');
-  useEffect(() => setSignup(location.search.includes('register')), []);
+  useEffect(() => { const q = new URLSearchParams(location.search); setSignup(q.has('register')); if (q.get('error')) setError('Google login failed: ' + q.get('error')); }, []);
   async function submit(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
@@ -19,7 +19,8 @@ export default function Login() {
     <input name="password" type="password" placeholder="Password" minLength={8} required />
     <p className="text-red-700">{error}</p>
     <button>{signup ? 'Register' : 'Log in'}</button>{' '}
-    <button type="button" onClick={() => authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' })}>Continue with Google</button>
+    <button type="button" onClick={() => authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard', errorCallbackURL: '/login' })}>Continue with Google</button>
     <p><a className="cursor-pointer underline" onClick={() => setSignup(!signup)}>{signup ? 'I have an account' : 'Create an account'}</a></p>
   </form>;
 }
+
