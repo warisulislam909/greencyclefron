@@ -10,8 +10,16 @@ export default function Guard({ role, links, children }) {
     else if (data.user.role !== role) location.href = location.pathname === '/dashboard' ? home[data.user.role] : '/access-denied';
   }, [data, isPending, role]);
   if (data?.user.role !== role) return <p>Loading…</p>;
-  return <><div className="mb-4 flex flex-wrap gap-3 underline">{links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
-    <a className="cursor-pointer" onClick={() => authClient.signOut().then(() => location.href = '/')}>Logout</a></div>{children}</>;
+  return <>
+    <nav className="mb-6 flex flex-wrap items-center gap-1 rounded-2xl bg-white p-2 shadow">
+      {links.map(([h, t]) => (
+        <a key={h} href={h} className={`rounded-full px-4 py-2 text-sm font-medium ${location.pathname === h ? 'bg-emerald-800 text-white' : 'text-emerald-900 hover:bg-emerald-100'}`}>{t}</a>
+      ))}
+      <a className="ml-auto cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+        onClick={() => authClient.signOut().then(() => location.href = '/')}>Logout</a>
+    </nav>
+    {children}
+  </>;
 }
 
 
